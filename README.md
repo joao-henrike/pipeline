@@ -3,8 +3,9 @@
 Projeto de entrega: VPN Site-to-Site entre **AWS** e **Azure** com comunicação
 por IPs privados, backend Python e dashboard de monitoramento.
 
-**Aluno:** [Seu Nome]  
 **Curso:** Cloud Computing
+
+> **English overview:** An academic multi-cloud networking project connecting AWS and Azure through a site-to-site IPsec VPN, with Terraform-defined infrastructure, a FastAPI monitoring backend and a status dashboard. The architecture describes two redundant tunnels; runtime connectivity and failover require separate verification. Cloud resources incur charges.
 
 ---
 
@@ -67,14 +68,16 @@ az login                # Azure
 ### 2. Editar variáveis
 ```bash
 # infrastructure/aws/terraform.tfvars
-student_name   = "SeuNome"
-vpn_shared_key = "SuaSenhaForte2024"
+student_name   = "<your-name>"
+vpn_shared_key = "<unique-random-shared-secret>"
 
 # infrastructure/azure/terraform.tfvars
-subscription_id = "$(az account show --query id -o tsv)"
-student_name    = "SeuNome"
-vpn_shared_key  = "SuaSenhaForte2024"
+subscription_id = "<subscription-id>"
+student_name    = "<your-name>"
+vpn_shared_key  = "<unique-random-shared-secret>"
 ```
+
+Never commit populated tfvars, VPN shared secrets or cloud credentials. Obtain the subscription ID with `az account show --query id -o tsv` and paste it into the local configuration; shell expressions inside a tfvars string are not evaluated. Use the same securely generated shared secret at both ends where required.
 
 ### 3. Deploy
 ```bash
